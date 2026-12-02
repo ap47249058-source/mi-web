@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolsa de Compras | GlowStyle Natura Cosmetics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo-container">
+                <img src="assets/img/logo.png" alt="GlowStyle Logo" class="nav-logo-img">
+                <div class="nav-logo-text">
+                    <span class="logo-title">GlowStyle</span>
+                    <span class="logo-subtitle">Natura Cosmetics</span>
+                </div>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Inicio</a></li>
+                <li><a href="nosotros.html" class="nav-link"><i class="fa-solid fa-leaf"></i> Nosotros</a></li>
+                <li><a href="catalogo.html" class="nav-link"><i class="fa-solid fa-boxes-stacked"></i> Productos</a></li>
+                <li><a href="blog.html" class="nav-link"><i class="fa-solid fa-square-rss"></i> Blog</a></li>
+                <li><a href="registro.html" class="nav-link"><i class="fa-solid fa-sliders"></i> Registro</a></li>
+                <li><a href="carrito.html" class="nav-link nav-cart-btn"><i class="fa-solid fa-cart-shopping"></i> Bolsa <span id="cart-count">0</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="carrito-section" class="cart-section scroll-section" style="padding-top: 140px; min-height: 80vh;">
+        <div class="section-title">
+            <h2><i class="fa-solid fa-basket-shopping"></i> Tu Bolsa de Compras</h2>
+            <span class="accent-line center-line"></span>
+        </div>
+
+        <div class="cart-layout-grid container-page">
+            
+            <div class="card">
+                <div class="cart-items-wrapper">
+                    <ul id="cart-list">
+                        <li class="empty-cart-message">Tu carrito de belleza está vacío.</li>
+                    </ul>
+                </div>
+                
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="cart-subtotal">S/. 0.00</span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span>Envío:</span>
+                        <span class="fuchsia-text" style="color: var(--glow-green-text, #33cc33) !important; font-weight: bold;">Gratuito</span>
+                    </div>
+                    
+                    <hr class="silver-hr">
+                    
+                    <div class="summary-row total-row">
+                        <span>Total:</span>
+                        <span id="cart-total" class="price-text" style="color: var(--glow-green-text, #33cc33) !important; font-weight: bold; font-size: 1.4rem;">S/. 0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Datos de Envío y Pago</h3>
+                <span class="accent-line"></span>
+                
+                <form id="checkout-form" onsubmit="event.preventDefault(); realizarPedidoBD();">
+                    <div class="form-group">
+                        <label for="cliente_nombre">Nombres</label>
+                        <input type="text" id="cliente_nombre" name="cliente_nombre" class="form-input" placeholder="Tus nombres" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cliente_apellido">Apellidos</label>
+                        <input type="text" id="cliente_apellido" name="cliente_apellido" class="form-input" placeholder="Tus apellidos" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cliente_telefono">Número de Teléfono</label>
+                        <input type="tel" id="cliente_telefono" name="cliente_telefono" class="form-input" placeholder="987654321" pattern="[0-9]{9}" maxlength="9" title="Debe ingresar 9 dígitos numéricos" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="metodo_pago">Medio de Pago</label>
+                        <select id="metodo_pago" name="metodo_pago" class="form-input" required>
+                            <option value="" disabled selected>Elige una opción...</option>
+                            <option value="Yape">📱 Yape</option>
+                            <option value="Plin">🌀 Plin</option>
+                            <option value="Tarjeta">💳 Tarjeta de Crédito/Débito</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" id="btn-checkout" class="btn btn-primary" style="width: 100%; margin-top: 15px;">
+                        <i class="fa-solid fa-bag-shopping"></i> Confirmar Pedido
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="main-footer">
